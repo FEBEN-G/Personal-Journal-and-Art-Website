@@ -30,3 +30,6 @@ export const sanitizeImageUrl = (url: string | undefined | null): string => {
   
   return url;
 };
+
+
+export const isVideo = (url: string) => /\.(mp4|webm|mov)(\?.*)?$/i.test(url.trim());

@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { fetchJournalEntries, fetchVerses, fetchArt } from '@/services/api';
-import { sanitizeImageUrl } from '@/utils/urlHelper';
+import { sanitizeImageUrl, isVideo } from '@/utils/urlHelper';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
 
@@ -359,7 +359,9 @@ export default function AdminPage() {
               <input placeholder="Image URL" value={art.imageUrl} onChange={e => setArt({...art, imageUrl: e.target.value})} required style={{ flex: 1, padding: '0.8rem', border: '1px solid var(--border-color)', background: 'var(--bg-secondary)', color: 'var(--text-primary)', borderRadius: '10px' }} />
               <button type="button" onClick={() => openUploadWidget('art')} style={{ padding: '0.8rem 1.2rem', background: 'var(--accent-vibrant)', color: 'white', border: 'none', borderRadius: '10px', cursor: 'pointer', fontSize: '0.9rem', whiteSpace: 'nowrap' }}>📷 Upload / Take Photo</button>
             </div>
-            {art.imageUrl && <img src={sanitizeImageUrl(art.imageUrl)} alt="Preview" style={{ width: '100%', borderRadius: '8px', marginBottom: '1rem' }} />}
+            {art.imageUrl && (isVideo(art.imageUrl)
+              ? <video src={art.imageUrl.trim()} controls playsInline preload="metadata" style={{ width: '100%', borderRadius: '8px', marginBottom: '1rem' }} />
+              : <img src={sanitizeImageUrl(art.imageUrl)} alt="Preview" style={{ width: '100%', borderRadius: '8px', marginBottom: '1rem' }} />)}
             <textarea placeholder="Description (optional)" value={art.description} onChange={e => setArt({...art, description: e.target.value})} style={{ padding: '0.8rem', border: '1px solid var(--border-color)', background: 'var(--bg-secondary)', color: 'var(--text-primary)', borderRadius: '10px', minHeight: '100px' }} />
             <input type="text" placeholder="Date" value={art.date} onChange={e => setArt({...art, date: e.target.value})} required style={{ padding: '0.8rem', border: '1px solid var(--border-color)', background: 'var(--bg-secondary)', color: 'var(--text-primary)', borderRadius: '10px' }} />
             <div style={{ display: 'flex', gap: '1rem' }}>

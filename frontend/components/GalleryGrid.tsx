@@ -1,9 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { sanitizeImageUrl } from '@/utils/urlHelper';
-
-const isVideo = (url: string) => /\.(mp4|webm|mov)(\?.*)?$/i.test(url);
+import { sanitizeImageUrl, isVideo } from '@/utils/urlHelper';
 
 export default function GalleryGrid({ artPieces }: { artPieces: any[] }) {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
@@ -74,7 +72,7 @@ export default function GalleryGrid({ artPieces }: { artPieces: any[] }) {
               </div>
               <h3 className="serif" style={{ fontSize: '1.8rem', color: 'var(--text-primary)', marginBottom: '0.8rem' }}>{art.title}</h3>
               {art.description && (
-                <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: 1.6 }}>
+                <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: 1.6, whiteSpace: 'pre-line' }}>
                   {art.description}
                 </p>
               )}
