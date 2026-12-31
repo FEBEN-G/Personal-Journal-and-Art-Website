@@ -10,5 +10,17 @@
     "imageUrl": "/images/christmas_art_2.png",
     "description": "5 kilo christian students fellowship christmas night friday, dec 26 to 27. Alive in colors.",
     "date": "Dec 26, 2025"
+  },
+  {
+    "title": "Footsteps",
+    "imageUrl": "/images/footsteps.webp",
+    "description": "Walking ahead on the sand, leaving footprints to follow.",
+    "date": "1/1/2019"
+  },
+  {
+    "title": "At the Easel",
+    "imageUrl": "/videos/my-art.mp4",
+    "description": "In the making: painting a hand reaching out of deep blue water.",
+    "date": "Process video"
   }
 ]

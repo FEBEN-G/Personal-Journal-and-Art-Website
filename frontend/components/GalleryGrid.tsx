@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import { sanitizeImageUrl } from '@/utils/urlHelper';
 
+const isVideo = (url: string) => /\.(mp4|webm|mov)(\?.*)?$/i.test(url);
+
 export default function GalleryGrid({ artPieces }: { artPieces: any[] }) {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
@@ -23,18 +25,30 @@ export default function GalleryGrid({ artPieces }: { artPieces: any[] }) {
               aspectRatio: '4/5',
               position: 'relative'
             }}>
-              <img 
-                src={sanitizeImageUrl(art.imageUrl)} 
-                alt={art.title} 
-                style={{ 
-                  width: '100%', 
-                  height: '100%', 
-                  objectFit: 'cover', 
-                  display: 'block',
-                  transition: 'transform 0.5s ease'
-                }} 
-                className="gallery-img"
-              />
+              {isVideo(art.imageUrl) ? (
+                <video
+                  src={`${art.imageUrl}#t=0.1`}
+                  muted
+                  playsInline
+                  preload="metadata"
+                  aria-label={art.title}
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', transition: 'transform 0.5s ease' }}
+                  className="gallery-img"
+                />
+              ) : (
+                <img 
+                  src={sanitizeImageUrl(art.imageUrl)} 
+                  alt={art.title} 
+                  style={{ 
+                    width: '100%', 
+                    height: '100%', 
+                    objectFit: 'cover', 
+                    display: 'block',
+                    transition: 'transform 0.5s ease'
+                  }} 
+                  className="gallery-img"
+                />
+              )}
               <div className="overlay" style={{
                 position: 'absolute',
                 top: 0,
@@ -51,7 +65,7 @@ export default function GalleryGrid({ artPieces }: { artPieces: any[] }) {
                 fontSize: '1.2rem',
                 fontWeight: 600
               }}>
-                View Full Size ✧
+                {isVideo(art.imageUrl) ? 'Play Video ▶' : 'View Full Size ✧'}
               </div>
             </div>
             <div style={{ padding: '0.5rem 1rem 1rem 1rem' }}>
@@ -89,17 +103,28 @@ export default function GalleryGrid({ artPieces }: { artPieces: any[] }) {
           }}
           className="fade-in"
         >
-          <img 
-            src={sanitizeImageUrl(selectedImage)} 
-            alt="Full size art" 
-            style={{ 
-              maxWidth: '90%', 
-              maxHeight: '90%', 
-              objectFit: 'contain',
-              boxShadow: '0 0 50px rgba(0,0,0,0.5)',
-              borderRadius: '8px'
-            }} 
-          />
+          {isVideo(selectedImage) ? (
+            <video
+              src={selectedImage}
+              controls
+              autoPlay
+              playsInline
+              onClick={(e) => e.stopPropagation()}
+              style={{ maxWidth: '90%', maxHeight: '90%', borderRadius: '8px', cursor: 'auto' }}
+            />
+          ) : (
+            <img 
+              src={sanitizeImageUrl(selectedImage)} 
+              alt="Full size art" 
+              style={{ 
+                maxWidth: '90%', 
+                maxHeight: '90%', 
+                objectFit: 'contain',
+                boxShadow: '0 0 50px rgba(0,0,0,0.5)',
+                borderRadius: '8px'
+              }} 
+            />
+          )}
           <button 
             style={{
               position: 'absolute',
